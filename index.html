@@ -72,30 +72,7 @@
     p {
       font-size: 1.1rem;
       color: #f3e5f5;
-      margin-bottom: 28px;
       line-height: 1.6;
-    }
-
-    .btn {
-      background: linear-gradient(45deg, #ff512f, #dd2476);
-      color: white;
-      border: none;
-      padding: 14px 32px;
-      font-size: 1.05rem;
-      font-weight: 600;
-      border-radius: 50px;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(221, 36, 118, 0.5);
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-
-    .btn:hover {
-      transform: translateY(-3px) scale(1.03);
-      box-shadow: 0 12px 25px rgba(221, 36, 118, 0.7);
-    }
-
-    .btn:active {
-      transform: scale(0.97);
     }
 
     .balloon {
@@ -131,7 +108,6 @@
     <div class="emoji-top">🎂🎉</div>
     <h1>HAPPY BIRTHDAY ASHMIT!</h1>
     <p>Wishing you an awesome day filled with good vibes, laughter, and epic memories ahead!</p>
-    <button class="btn" onclick="burstConfetti()">Pop More Confetti! 🎊</button>
   </div>
 
   <script>
@@ -177,29 +153,13 @@
       }
     }
 
-    function burstConfetti() {
-      for (let i = 0; i < 90; i++) {
-        particles.push({
-          x: canvas.width / 2,
-          y: canvas.height / 2,
-          w: Math.random() * 10 + 6,
-          h: Math.random() * 6 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: (Math.random() - 0.6) * 14,
-          speedX: (Math.random() - 0.5) * 16,
-          angle: Math.random() * 360,
-          spin: Math.random() * 8 - 4
-        });
-      }
-    }
-
     function animate() {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      particles.forEach((p, index) => {
+      particles.forEach((p) => {
         p.y += p.speedY;
         p.x += p.speedX;
         p.angle += p.spin;
-        p.speedY += 0.05; // light gravity
+        p.speedY += 0.05;
 
         ctx.save();
         ctx.translate(p.x, p.y);
@@ -209,14 +169,10 @@
         ctx.restore();
 
         if (p.y > canvas.height + 20) {
-          if (particles.length > 120) {
-            particles.splice(index, 1);
-          } else {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
-            p.speedY = Math.random() * 3 + 2;
-            p.speedX = Math.random() * 2 - 1;
-          }
+          p.y = -10;
+          p.x = Math.random() * canvas.width;
+          p.speedY = Math.random() * 3 + 2;
+          p.speedX = Math.random() * 2 - 1;
         }
       });
       requestAnimationFrame(animate);
